@@ -1,0 +1,341 @@
+{
+ "tc": [
+  {
+   "id": "TC-01",
+   "module": "Login",
+   "cond": "Wrong password",
+   "expected": "Login rejected",
+   "status": "PASS",
+   "observed": "False"
+  },
+  {
+   "id": "TC-02",
+   "module": "Login",
+   "cond": "Valid user credentials",
+   "expected": "Session created",
+   "status": "PASS",
+   "observed": "True"
+  },
+  {
+   "id": "TC-03",
+   "module": "Login",
+   "cond": "Email in upper case",
+   "expected": "Login accepted",
+   "status": "PASS",
+   "observed": "True"
+  },
+  {
+   "id": "TC-04",
+   "module": "Register",
+   "cond": "New unique email",
+   "expected": "Account created",
+   "status": "PASS",
+   "observed": "True"
+  },
+  {
+   "id": "TC-05",
+   "module": "Register",
+   "cond": "Duplicate email",
+   "expected": "Duplicate rejected",
+   "status": "PASS",
+   "observed": "False"
+  },
+  {
+   "id": "TC-06",
+   "module": "Register",
+   "cond": "Login with new password",
+   "expected": "Hash verified",
+   "status": "PASS",
+   "observed": "True"
+  },
+  {
+   "id": "TC-07",
+   "module": "Add",
+   "cond": "Valid contact",
+   "expected": "Contact added",
+   "status": "PASS",
+   "observed": "True"
+  },
+  {
+   "id": "TC-08",
+   "module": "Add",
+   "cond": "Name of 1 character",
+   "expected": "Rejected",
+   "status": "PASS",
+   "observed": "Name must have at least 2 characters."
+  },
+  {
+   "id": "TC-09",
+   "module": "Add",
+   "cond": "Phone with 9 digits",
+   "expected": "Rejected",
+   "status": "PASS",
+   "observed": "Enter a valid 10-digit mobile number."
+  },
+  {
+   "id": "TC-10",
+   "module": "Add",
+   "cond": "Phone \"+91 98765-43210\"",
+   "expected": "Normalised to 10 digits",
+   "status": "PASS",
+   "observed": "9876543210"
+  },
+  {
+   "id": "TC-11",
+   "module": "Add",
+   "cond": "Duplicate phone, same user",
+   "expected": "Rejected",
+   "status": "PASS",
+   "observed": "A contact with this number already exists."
+  },
+  {
+   "id": "TC-12",
+   "module": "Add",
+   "cond": "Invalid email",
+   "expected": "Rejected",
+   "status": "PASS",
+   "observed": "Enter a valid email address."
+  },
+  {
+   "id": "TC-13",
+   "module": "Update",
+   "cond": "Change city of C-1",
+   "expected": "City updated",
+   "status": "PASS",
+   "observed": "Pune"
+  },
+  {
+   "id": "TC-14",
+   "module": "Update",
+   "cond": "Phone clashes with C-2",
+   "expected": "Rejected",
+   "status": "PASS",
+   "observed": "False"
+  },
+  {
+   "id": "TC-15",
+   "module": "Search",
+   "cond": "Keyword 'noida'",
+   "expected": "2 contacts found",
+   "status": "PASS",
+   "observed": "2"
+  },
+  {
+   "id": "TC-16",
+   "module": "Search",
+   "cond": "Group = Work",
+   "expected": "2 contacts found",
+   "status": "PASS",
+   "observed": "2"
+  },
+  {
+   "id": "TC-17",
+   "module": "Search",
+   "cond": "Favourites only",
+   "expected": "2 contacts found",
+   "status": "PASS",
+   "observed": "2"
+  },
+  {
+   "id": "TC-18",
+   "module": "Search",
+   "cond": "Keyword with no match",
+   "expected": "0 contacts found",
+   "status": "PASS",
+   "observed": "0"
+  },
+  {
+   "id": "TC-19",
+   "module": "Favourite",
+   "cond": "Toggle C-3",
+   "expected": "Marked favourite",
+   "status": "PASS",
+   "observed": "True"
+  },
+  {
+   "id": "TC-20",
+   "module": "Trash",
+   "cond": "Delete C-1",
+   "expected": "Moved to trash",
+   "status": "PASS",
+   "observed": "4/1"
+  },
+  {
+   "id": "TC-21",
+   "module": "Trash",
+   "cond": "Restore C-1",
+   "expected": "Contact restored",
+   "status": "PASS",
+   "observed": "True"
+  },
+  {
+   "id": "TC-22",
+   "module": "Trash",
+   "cond": "Restore with number now in use",
+   "expected": "Restore blocked",
+   "status": "PASS",
+   "observed": "False"
+  },
+  {
+   "id": "TC-23",
+   "module": "Trash",
+   "cond": "Empty trash (2 items)",
+   "expected": "2 purged",
+   "status": "PASS",
+   "observed": "2"
+  },
+  {
+   "id": "TC-24",
+   "module": "Import",
+   "cond": "Export CSV then import for new user",
+   "expected": "5 contacts imported",
+   "status": "PASS",
+   "observed": "5"
+  },
+  {
+   "id": "TC-25",
+   "module": "Import",
+   "cond": "JSON with one bad row",
+   "expected": "1 added, 1 skipped",
+   "status": "PASS",
+   "observed": "[1,1]"
+  },
+  {
+   "id": "TC-26",
+   "module": "Password",
+   "cond": "Wrong current password",
+   "expected": "Update blocked",
+   "status": "PASS",
+   "observed": "False"
+  },
+  {
+   "id": "TC-27",
+   "module": "Admin",
+   "cond": "Remove admin account",
+   "expected": "Rejected",
+   "status": "PASS",
+   "observed": "False"
+  }
+ ],
+ "ui": [
+  {
+   "id": "UI-01",
+   "view": "login",
+   "action": "Valid e-mail, wrong password",
+   "observed": "Red error shown; stays on login",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-02",
+   "view": "register",
+   "action": "Fill valid details and submit",
+   "observed": "Success message shown",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-03",
+   "view": "login",
+   "action": "Valid user credentials",
+   "observed": "Redirected to dashboard",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-04",
+   "view": "contacts",
+   "action": "Type 'noida' in search box",
+   "observed": "Rows reduce from 5 to 2",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-05",
+   "view": "form",
+   "action": "Add contact with a short phone number",
+   "observed": "Error message; contact not saved",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-06",
+   "view": "form",
+   "action": "Add Meera Joshi with valid data",
+   "observed": "Success message; row appears in list",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-07",
+   "view": "form",
+   "action": "Edit Meera: change city to Mumbai",
+   "observed": "Message \"Contact updated.\"; city shown in list",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-08",
+   "view": "contacts",
+   "action": "Star Rohit, then filter Favourites",
+   "observed": "Three favourites listed",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-09",
+   "view": "contacts",
+   "action": "Delete Neha and accept confirm box",
+   "observed": "Message \"moved to trash\"; row removed",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-10",
+   "view": "trash",
+   "action": "Restore Neha from trash",
+   "observed": "Message \"Contact restored.\"; trash empty",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-11",
+   "view": "tools",
+   "action": "Click Export CSV",
+   "observed": "File contacts.csv downloaded",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-12",
+   "view": "password",
+   "action": "Correct current + new password",
+   "observed": "Success message shown",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-13",
+   "view": "users",
+   "action": "User opens #users",
+   "observed": "Redirected to dashboard",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-14",
+   "view": "contacts",
+   "action": "Open while logged out",
+   "observed": "Redirected to login",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-15",
+   "view": "login",
+   "action": "Admin credentials",
+   "observed": "Admin menu (Users) shown, user pages hidden",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-16",
+   "view": "home",
+   "action": "Open at 375 px width",
+   "observed": "No sideways scrolling (scrollWidth=375)",
+   "status": "PASS"
+  },
+  {
+   "id": "UI-17",
+   "view": "all",
+   "action": "JavaScript console during run",
+   "observed": "No page errors logged",
+   "status": "PASS"
+  }
+ ]
+}
